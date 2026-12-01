@@ -1,0 +1,19 @@
+# Local configuration and Google OAuth credentials
+.env
+.env.*
+!.env.example
+client_secret*.json
+
+# Node dependencies and TypeScript build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Logs and test coverage
+logs/
+*.log
+coverage/
+
+# Operating system files
+.DS_Store
+Thumbs.db
