@@ -29,9 +29,9 @@ Create `backend/.env` and replace the PostgreSQL and Google placeholders with yo
 
 ```dotenv
 NODE_ENV=development
-PORT=4000
+PORT=3000
 CLIENT_URL=http://localhost:5173
-DB_URL=postgresql://DB_USER:DB_PASSWORD@localhost:5432/oauth_portal
+DB_URL=postgresql://DB_USER:DB_PASSWORD@localhost:5432/DB_NAME
 
 GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
 GOOGLE_CLIENT_SECRET=YOUR_GOOGLE_CLIENT_SECRET
