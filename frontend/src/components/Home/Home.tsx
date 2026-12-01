@@ -4,12 +4,13 @@ import { useEffect } from "react";
 import * as React from "react";
 import Avatar from "@mui/material/Avatar";
 import Stack from "@mui/material/Stack";
-import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+
+const FireworkBurst = React.lazy(() => import("@/components/ui/firework-burst"));
 
 // Types
 type UserProfile = {
@@ -151,11 +152,20 @@ export default function Home() {
       {error && <Typography role="alert">{error}</Typography>}
       {!error && !profile && <Typography>Loading your profile...</Typography>}
       {!error && profile && (
-        <Box sx={{ minWidth: 275 }}>
-          <Card variant="outlined">
+        <main className="relative isolate grid min-h-dvh place-items-center bg-[#040409] px-5 py-8">
+          <div className="absolute inset-0" aria-hidden="true">
+            <React.Suspense fallback={null}>
+              <FireworkBurst />
+            </React.Suspense>
+          </div>
+          <Card
+            variant="outlined"
+            className="relative z-10 w-full max-w-sm"
+            sx={{ borderRadius: 3, overflowWrap: "anywhere" }}
+          >
             <ProfileCard profile={profile} />
           </Card>
-        </Box>
+        </main>
       )}
     </>
   );

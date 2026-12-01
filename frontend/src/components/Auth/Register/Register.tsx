@@ -15,7 +15,8 @@ import MuiCard from "@mui/material/Card";
 import { styled } from "@mui/material/styles";
 import AppTheme from "../shared-theme/AppTheme";
 import ColorModeSelect from "../shared-theme/ColorModeSelect";
-import { GoogleIcon, SitemarkIcon } from "./CustomIcons/CustomIcons";
+import { GoogleIcon } from "./CustomIcons/CustomIcons";
+import petFlyLogo from "../../../assets/Discord_Logo.jpeg";
 
 // Types
 type RegisterProps = {
@@ -152,7 +153,12 @@ export default function SignUp({
         sx={{ justifyContent: "space-between" }}
       >
         <Card variant="outlined">
-          <SitemarkIcon />
+          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+            <img src={petFlyLogo} alt="" width={40} height={40} />
+            <Typography component="span" variant="h6" sx={{ fontWeight: 700 }}>
+              PetFly
+            </Typography>
+          </Stack>
           <Typography
             component="h1"
             variant="h4"
@@ -173,7 +179,7 @@ export default function SignUp({
                 required
                 fullWidth
                 id="name"
-                placeholder="Jon Snow"
+                placeholder="Nicolas Alfonso"
                 error={nameError}
                 helperText={nameErrorMessage}
                 color={nameError ? "error" : "primary"}
@@ -185,7 +191,7 @@ export default function SignUp({
                 required
                 fullWidth
                 id="email"
-                placeholder="your@email.com"
+                placeholder="crilo@email.com"
                 name="email"
                 autoComplete="email"
                 variant="outlined"
